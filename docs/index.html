@@ -134,12 +134,12 @@
   .popover hr { border: none; border-top: 1px solid var(--bd-card); margin: 8px 0; }
   .grid-2 {
     display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 32px;
+    grid-template-columns: 1fr 0.98fr;
+    gap: 36px;
     align-items: center;
   }
   @media (max-width: 820px) {
-    .grid-2, .row-2-cards { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
     .nav { margin-bottom: 28px; }
   }
   .hero h1 {
@@ -188,23 +188,10 @@
     border: 1px solid var(--bd-ctl);
   }
   .btn-secondary:hover { background: var(--bg-hover); }
-  .shot-wrap {
-    border: 1px solid var(--bd-ctl);
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 12px 30px var(--shadow);
-    background: var(--bg-card);
-  }
-  .shot-wrap img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .row-2-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 28px;
+  .stack-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
   }
   .card {
     background: var(--bg-card);
@@ -310,30 +297,26 @@
       </div>
     </div>
 
-    <div class="shot-wrap">
-      <img src="preview_light.png" alt="HomuraStudio">
-    </div>
-  </div>
-
-  <div class="row-2-cards">
-    <div class="card">
-      <div class="card-head">
-        <b id="chgTitle">Что нового в v1.0.0</b>
-        <span id="chgDate"></span>
+    <div class="stack-col">
+      <div class="card">
+        <div class="card-head">
+          <b id="chgTitle">Что нового в v1.0.0</b>
+          <span id="chgDate"></span>
+        </div>
+        <ul class="chg-list" id="newsList">
+          <li><i class="chg-dot"></i><span id="chg1">Первый публичный релиз HomuraStudio.</span></li>
+        </ul>
       </div>
-      <ul class="chg-list" id="newsList">
-        <li><i class="chg-dot"></i><span id="chg1">Первый публичный релиз HomuraStudio.</span></li>
-      </ul>
-    </div>
 
-    <div class="card">
-      <div class="card-head">
-        <b id="instTitle">Установка</b>
-      </div>
-      <div class="step-list">
-        <div class="step-line"><span class="step-sq">1</span><span id="st1">Скачайте <span class="mono">HomuraStudio-Setup.exe</span>.</span></div>
-        <div class="step-line"><span class="step-sq">2</span><span id="st2">Укажите папку <span class="mono">autoload</span> (если установщик не нашёл сам).</span></div>
-        <div class="step-line"><span class="step-sq">3</span><span id="st3">Проверьте наличие HomuraStudio в Automation.</span></div>
+      <div class="card">
+        <div class="card-head">
+          <b id="instTitle">Установка</b>
+        </div>
+        <div class="step-list">
+          <div class="step-line"><span class="step-sq">1</span><span id="st1">Скачайте <span class="mono">HomuraStudio-Setup.exe</span>.</span></div>
+          <div class="step-line"><span class="step-sq">2</span><span id="st2">Укажите папку <span class="mono">autoload</span> (если установщик не нашёл сам).</span></div>
+          <div class="step-line"><span class="step-sq">3</span><span id="st3">Проверьте наличие HomuraStudio в Automation.</span></div>
+        </div>
       </div>
     </div>
   </div>
