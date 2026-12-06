@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomuraStudio</title>
+<style>
+  :root {
+    --text-main: #0F172A;
+    --text-sub: #475569;
+    --text-muted: #64748B;
+    --teal: #1E7E8C;
+    --teal-hover: #176672;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: #F4F6F8;
+    color: var(--text-main);
+    min-height: 100vh;
+  }
+  .page {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 30px 24px 56px;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 56px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    color: #0F172A;
+  }
+  .brand .ver-faint {
+    font-size: 12px;
+    font-weight: 500;
+    color: #94A3B8;
+  }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+  }
+  .sq-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.15s;
+  }
+  .sq-btn:hover { background: #F1F5F9; border-color: #94A3B8; }
+  .popover {
+    position: absolute;
+    top: 42px;
+    right: 0;
+    width: 276px;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    padding: 12px;
+    display: none;
+    z-index: 20;
+    font-size: 12.5px;
+  }
+  .popover.open { display: block; }
+  .popover-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748B;
+    margin-bottom: 8px;
+  }
+  .popover a {
+    display: flex;
+    justify-content: space-between;
+    color: #1E293B;
+    text-decoration: none;
+    padding: 6px 8px;
+    border-radius: 6px;
+  }
+  .popover a:hover { background: #F1F5F9; color: var(--teal); }
+  .popover .meta { font-size: 11px; color: #94A3B8; }
+  .popover hr { border: none; border-top: 1px solid #E2E8F0; margin: 8px 0; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 36px;
+    align-items: center;
+  }
+  @media (max-width: 820px) {
+    .grid { grid-template-columns: 1fr; }
+    .nav { margin-bottom: 34px; }
+  }
+  .hero h1 {
+    margin: 0 0 14px;
+    font-size: 33px;
+    line-height: 1.15;
+    letter-spacing: -0.4px;
+    color: #0F172A;
+  }
+  .hero p {
+    margin: 0 0 26px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #475569;
+    max-width: 440px;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-primary,
+  .btn-secondary {
+    width: 186px;
+    height: 40px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: 0.15s;
+  }
+  .btn-primary {
+    background: var(--teal);
+    color: #FFFFFF;
+    border: 1px solid #196B77;
+  }
+  .btn-primary:hover { background: var(--teal-hover); }
+  .btn-secondary {
+    background: #FFFFFF;
+    color: #1E293B;
+    border: 1px solid #CBD5E1;
+  }
+  .btn-secondary:hover { background: #F1F5F9; }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 11px;
+    border-bottom: 1px solid #F1F5F9;
+  }
+  .card-head b { font-size: 14px; color: #0F172A; }
+  .card-head span { font-size: 11.5px; color: #94A3B8; }
+  .chg-list {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.5;
+  }
+  .chg-list li {
+    padding: 9px 0;
+    border-bottom: 1px solid #F8FAFC;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .chg-list li:last-child { border-bottom: none; padding-bottom: 2px; }
+  .chg-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="nav">
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><rect x="13" y="13" width="38" height="38" rx="8" fill="none" stroke="#1E7E8C" stroke-width="6"/></svg>
+      HomuraStudio
+      <span class="ver-faint" id="navVer">v1.0.0</span>
+    </div>
+    <div class="nav-right">
+      <button class="sq-btn" id="langBtn" onclick="toggleLang()">RU</button>
+      <button class="sq-btn" onclick="togglePop()">?</button>
+      <div class="popover" id="pop">
+        <div class="popover-title" id="popTitle">Прямые ссылки</div>
+        <a id="lnkSetup" href="https://github.com/Xvlsz/HomuraStudio/releases/latest/download/HomuraStudio-Setup.exe"><span>HomuraStudio-Setup.exe</span><span class="meta" id="szSetup">exe</span></a>
+        <a id="lnkComp" href="https://github.com/Xvlsz/HomuraStudio/releases/latest/download/Components.homura"><span>Components.homura</span><span class="meta" id="szComp">homura</span></a>
+        <a id="lnkLua" href="https://github.com/Xvlsz/HomuraStudio/releases/latest/download/HomuraStudio.lua"><span>HomuraStudio.lua</span><span class="meta" id="szLua">lua</span></a>
+        <hr>
+        <a href="https://t.me/homuratl" target="_blank" rel="noopener"><span>Telegram</span><span class="meta">→</span></a>
+        <a href="https://github.com/Xvlsz/HomuraStudio/releases" target="_blank" rel="noopener"><span id="lnkRel">Все релизы на GitHub</span><span class="meta">→</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="hero">
+      <h1 id="heroH1">Твой верный помощник в тайпсеттинге</h1>
+      <p id="heroP">Всё для работы с надписями, трекингом, масками и клином прямо внутри Aegisub — без лишней рутины и сотни сторонних программ.</p>
+      <div class="actions">
+        <a class="btn-primary" id="btnDownload" href="https://github.com/Xvlsz/HomuraStudio/releases/latest/download/HomuraStudio-Setup.exe">Скачать установщик</a>
+        <button class="btn-secondary" id="btnManual" onclick="togglePop()">Ручная установка</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <b id="chgTitle">Что нового в v1.0.0</b>
+        <span id="chgDate"></span>
+      </div>
+      <ul class="chg-list" id="newsList">
+        <li><i class="chg-dot"></i><span>Первый публичный релиз HomuraStudio.</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+const REPO = "Xvlsz/HomuraStudio";
+let curLang = (navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en";
+let curVer = "1.0.0";
+
+const I18N = {
+  ru: {
+    btnLang: "RU",
+    h1: "Твой верный помощник в тайпсеттинге",
+    p: "Всё для работы с надписями, трекингом, масками и клином прямо внутри Aegisub — без лишней рутины и сотни сторонних программ.",
+    dl: "Скачать установщик",
+    man: "Ручная установка",
+    popTitle: "Прямые ссылки",
+    relLink: "Все релизы на GitHub",
+    chgPrefix: "Что нового в v",
+    locale: "ru-RU"
+  },
+  en: {
+    btnLang: "EN",
+    h1: "Your reliable assistant in typesetting",
+    p: "Everything you need for signs, tracking, masks and cleanup right inside Aegisub — without extra routine.",
+    dl: "Download installer",
+    man: "Manual install",
+    popTitle: "Direct links",
+    relLink: "All releases on GitHub",
+    chgPrefix: "What's new in v",
+    locale: "en-US"
+  }
+};
+
+function applyLang() {
+  const L = I18N[curLang];
+  document.documentElement.lang = curLang;
+  document.getElementById("langBtn").textContent = L.btnLang;
+  document.getElementById("heroH1").textContent = L.h1;
+  document.getElementById("heroP").textContent = L.p;
+  document.getElementById("btnDownload").textContent = L.dl;
+  document.getElementById("btnManual").textContent = L.man;
+  document.getElementById("popTitle").textContent = L.popTitle;
+  document.getElementById("lnkRel").textContent = L.relLink;
+  document.getElementById("chgTitle").textContent = L.chgPrefix + curVer;
+}
+
+function toggleLang() {
+  curLang = curLang === "ru" ? "en" : "ru";
+  applyLang();
+}
+
+function togglePop() {
+  document.getElementById("pop").classList.toggle("open");
+}
+
+document.addEventListener("click", (e) => {
+  const pop = document.getElementById("pop");
+  if (!e.target.closest(".nav-right") && !e.target.closest("#btnManual")) {
+    pop.classList.remove("open");
+  }
+});
+
+function fmtSize(b) {
+  if (!b) return "";
+  if (b >= 1024 * 1024) return (b / (1024 * 1024)).toFixed(1) + " MB";
+  return Math.round(b / 1024) + " KB";
+}
+
+async function loadLatestRelease() {
+  try {
+    const r = await fetch("https://api.github.com/repos/" + REPO + "/releases/latest");
+    if (!r.ok) return;
+    const data = await r.json();
+    const ver = (data.tag_name || "1.0.0").replace(/^v/i, "");
+    curVer = ver;
+    document.getElementById("navVer").textContent = "v" + ver;
+    document.getElementById("chgTitle").textContent = I18N[curLang].chgPrefix + ver;
+    if (data.published_at) {
+      const dt = new Date(data.published_at);
+      document.getElementById("chgDate").textContent = dt.toLocaleDateString(I18N[curLang].locale, {
+        day: "numeric", month: "long", year: "numeric"
+      });
+    }
+    if (Array.isArray(data.assets)) {
+      for (const a of data.assets) {
+        if (a.name === "HomuraStudio-Setup.exe") {
+          document.getElementById("lnkSetup").href = a.browser_download_url;
+          document.getElementById("btnDownload").href = a.browser_download_url;
+          document.getElementById("szSetup").textContent = fmtSize(a.size);
+        } else if (a.name === "Components.homura") {
+          document.getElementById("lnkComp").href = a.browser_download_url;
+          document.getElementById("szComp").textContent = fmtSize(a.size);
+        } else if (a.name === "HomuraStudio.lua") {
+          document.getElementById("lnkLua").href = a.browser_download_url;
+          document.getElementById("szLua").textContent = fmtSize(a.size);
+        }
+      }
+    }
+    const lines = String(data.body || "")
+      .split(/\r?\n/)
+      .map(s => s.trim().replace(/^[-*•]\s*/, ""))
+      .filter(Boolean);
+    if (lines.length) {
+      document.getElementById("newsList").innerHTML = lines.map(t => {
+        const span = document.createElement("span");
+        span.textContent = t;
+        return `<li><i class="chg-dot"></i>${span.outerHTML}</li>`;
+      }).join("");
+    }
+  } catch (e) {}
+}
+
+applyLang();
+loadLatestRelease();
+</script>
+</body>
+</html>
