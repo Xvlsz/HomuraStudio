@@ -113,7 +113,7 @@ For soft bokeh and out-of-focus scenes, there is a dedicated Blur Studio — wit
 <details>
 <summary>Portable Aegisub or custom autoload folder</summary>
 
-If you use a portable Aegisub build, select its `automationutoload` directory with the Browse button on step 2 of the installer.
+If you use a portable Aegisub build, select its `automation\autoload` directory with the Browse button on step 2 of the installer.
 
 </details>
 
@@ -122,6 +122,10 @@ If you use a portable Aegisub build, select its `automationutoload` directory w
 <h2 id="themes">Themes &amp; Languages</h2>
 
 6 interface themes (3 light and 3 dark) with Russian / English language switching.
+
+<div align="center">
+  <img src="assets/themes_en.png" width="900" alt="Homura Studio Themes" />
+</div>
 
 ---
 
